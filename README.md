@@ -1,53 +1,54 @@
 # Library Management System
 
-A standalone desktop application for managing a small library. Built with **Python**, **Tkinter**, and **SQLite** as a BCA academic project.
+A desktop-based Library Management System developed using **Python**, **Tkinter**, and **SQLite** as a BCA academic project.
 
-The application supports two roles - Admin and Librarian - and handles book records, member records, book issue/return operations, stock updates, due dates, fines, and summary reports.
+The application helps manage library books, members, book issuing and returns, available stock, due dates, late fines, and issue history. It provides separate Admin and Librarian roles.
 
-> **Project status:** Academic/demo project. It is not designed for production use or for storing real member information. Known security and functional limitations are documented below.
+> **Project status:** Academic/demo project. This application is intended for demonstration and learning purposes. It is not designed for production use or for storing real member information.
 
 ## Features
 
-- Login screen with Admin and Librarian roles.
-- Dashboard showing book titles, members, active issues, and total fines.
+- Login system with Admin and Librarian roles.
+- Dashboard displaying total book titles, registered members, currently issued books, and total fines.
 - Add and view books.
 - Register and view library members.
-- Issue a book for a 7-day loan period.
-- Return books and calculate a late fine of Rs. 5 per day.
-- Automatically update available book copies after issue and return.
-- Prevent issue when a book is out of stock or the same member already holds the same book.
+- Issue books with a 7-day loan period.
+- Return books and calculate late fines at Rs. 5 per late calendar day.
+- Automatically update available book copies after issuing and returning books.
+- Prevent issuing books when no copies are available.
+- Prevent the same member from holding the same book more than once at a time.
 - Admin-only deletion of books and members, provided they have no issue history.
-- Admin-only report screen showing issue and fine history.
+- Admin-only reports showing issue and fine history.
 - SQLite database with four related tables and integrity constraints.
 
 ## Screenshots
 
 ### Dashboard
 
-![Library Management System dashboard](screenshots/dashboard.png)
+![Library Management System Dashboard](screenshots/dashboard.png)
 
-### Manage books
+### Manage Books
 
-![Manage books screen](screenshots/manage-books.png)
+![Manage Books Screen](screenshots/manage-books.png)
 
-Additional screenshots can be added after replacing sample member details with clearly fictional data.
+The screenshots show the application's demonstration data. Any additional screenshots should use fictional member details and must not contain real personal information.
 
-## Technology
+## Technologies Used
 
 | Component | Technology |
 |---|---|
 | Programming language | Python |
 | Desktop interface | Tkinter |
 | Database | SQLite |
-| Database access | Python `sqlite3` module |
-| Password hashing | Python `hashlib` module (SHA-256) |
-| Date handling | Python `datetime` module |
+| Database connectivity | Python `sqlite3` |
+| Password hashing | Python `hashlib` (SHA-256) |
+| Date handling | Python `datetime` |
 
-The project uses Python's standard library. No third-party Python packages are required.
+The application uses Python's standard library. No third-party Python packages are required.
 
-The project report records development and manual testing on Windows 11 with Python 3.14.3 and Tcl/Tk 8.6.15. The program has not been tested on every operating system or Python version.
+The project report records development and manual testing on Windows 11 using Python 3.14.3, Tcl/Tk 8.6.15, and SQLite 3.47.2. Compatibility with other operating systems and Python versions has not been established.
 
-## Repository structure
+## Repository Structure
 
 ```text
 library-management-system/
@@ -72,11 +73,11 @@ library-management-system/
     └── MANUAL_TESTING.md
 ```
 
-## Run on Windows
+## How to Run on Windows
 
 ### 1. Install Python
 
-Install Python 3 for Windows and ensure that Tcl/Tk (Tkinter) is included.
+Install Python 3 for Windows and make sure the Tcl/Tk component is included so that Tkinter is available.
 
 To verify Tkinter, open Command Prompt or PowerShell and run:
 
@@ -84,95 +85,122 @@ To verify Tkinter, open Command Prompt or PowerShell and run:
 py -m tkinter
 ```
 
-A small test window should appear.
+A small test window should appear. Close it after verification.
 
-### 2. Download the repository
+### 2. Download the Project
 
-On GitHub, select **Code → Download ZIP**, extract the ZIP, and open the extracted folder.
+You can download the project directly:
 
-Alternatively, clone it:
+1. Open this repository on GitHub.
+2. Click **Code**.
+3. Select **Download ZIP**.
+4. Extract the downloaded ZIP file.
+5. Open the extracted `library-management-system` folder.
+
+Alternatively, clone the repository using Git:
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/library-management-system.git
+git clone https://github.com/avinash-ksharma/library-management-system.git
 cd library-management-system
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username.
+### 3. Start the Application
 
-### 3. Start the application
-
-From the project folder, run:
+Open Command Prompt or PowerShell in the project folder and run:
 
 ```powershell
 py login.py
 ```
 
-On the first launch, the application creates `library.db` in the project folder and inserts the demonstration accounts and sample records.
+On the first launch, the application creates the local `library.db` database and inserts the demonstration accounts and sample records.
 
-No `pip install` command is needed.
+No `pip install` command is required.
 
-## Demonstration login
+## Demonstration Login
 
-The current source creates these fixed demonstration accounts:
+The application creates the following fixed demonstration accounts:
 
 | Role | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
 | Librarian | `librarian` | `lib123` |
 
-These are public demo credentials, not secure deployment credentials. Do not reuse them for any real system.
+These are publicly documented demonstration credentials. They are not suitable for a real deployment and must not be reused for real accounts.
 
 ## Database
 
-The database is stored locally in `library.db`. It is generated automatically and is intentionally excluded from Git by `.gitignore`.
+The application uses a local SQLite database named `library.db`. It is created automatically when the application is started for the first time.
 
-The four application tables are:
+The database contains four main tables:
 
-- `Users` - login username, password hash, and role.
-- `Books` - title, author, category, total copies, and available copies.
-- `Members` - member name, phone, email, and joining date.
-- `Issues` - book/member references, issue date, due date, return date, and fine.
+| Table | Purpose |
+|---|---|
+| `Users` | Stores login usernames, password hashes, and user roles. |
+| `Books` | Stores book titles, authors, categories, total copies, and available copies. |
+| `Members` | Stores member names, phone numbers, email addresses, and joining dates. |
+| `Issues` | Stores book/member references, issue dates, due dates, return dates, and fines. |
 
-See [`docs/DATABASE.md`](docs/DATABASE.md) and [`schema.sql`](schema.sql).
+The database file is excluded from Git through `.gitignore`.
 
-## Application workflow
+For more information, see:
 
-1. A user signs in as Admin or Librarian.
-2. The dashboard displays the current summary figures.
-3. The user can open the book, member, or issue/return screens.
-4. When a book is issued, the application checks the member, book, available stock, and whether the member already has that book.
-5. The due date is set to 7 days after the issue date and available stock is reduced by one.
-6. When the book is returned, the application calculates any late fine and restores one available copy.
-7. The Admin can view the issue/fine history and perform permitted deletions.
+- [Database Documentation](docs/DATABASE.md)
+- [Database Schema](schema.sql)
 
-More detail is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+## Application Workflow
 
-## Important limitations
+1. The user signs in using an Admin or Librarian account.
+2. The dashboard displays the current library summary.
+3. The user can access the book, member, and issue/return sections.
+4. When a book is issued, the application checks the member, book, available stock, and existing active issues.
+5. The due date is set to seven days after the issue date, and the available copy count decreases by one.
+6. When a book is returned, the application calculates any late fine and increases the available copy count.
+7. The Admin can access issue/fine reports and perform permitted book and member deletions.
 
-This version is intentionally small and has several limitations:
+For the technical design, see [Architecture Documentation](docs/ARCHITECTURE.md).
 
-- It is designed for one computer and one user at a time.
-- Book and member records cannot be edited or searched.
-- User accounts cannot be created, removed, or changed through the application.
-- Passwords use unsalted SHA-256. This is not an appropriate password-storage method for a production system.
-- Demo usernames and passwords are fixed in the source.
-- Loan period and fine rate are fixed in the program.
-- There is no backup/restore, export, audit log, barcode support, or multi-computer access.
-- The project was manually tested on one Windows machine; it does not include an automated test suite.
+## Known Limitations
 
-See [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) for the complete list and possible improvements.
+This is a small academic project and has the following limitations:
 
-## Academic context
+- The application is designed for one computer and one user at a time.
+- Book and member records cannot currently be edited, searched, or filtered.
+- User accounts cannot be created, removed, or modified through the application.
+- Passwords use unsalted SHA-256 hashing, which is not suitable for production password storage.
+- Demonstration usernames and passwords are fixed in the source code.
+- The loan period and fine rate are fixed in the program.
+- There is no borrowing quota limiting the number of different books held by a member.
+- The system tracks the number of copies of a title, not individual physical copies or barcodes.
+- Issue records do not identify which staff account performed the transaction.
+- Input validation is basic, and some unusually large numeric inputs may cause errors.
+- There is no database backup/restore, report export, or activity logging.
+- The project has manual testing documentation but does not include an automated test suite.
 
-Developed as a Bachelor of Computer Applications (BCA) academic project at Dr. B.C. Roy Academy of Professional Courses, Durgapur.
+See [Known Limitations and Future Improvements](docs/KNOWN_LIMITATIONS.md) for further details.
 
-The repository contains the application source and supporting technical notes. The full academic report is not included because it contains student-identifying information and is not required to run the application. The public repository uses fictional placeholder member records in its first-run demo data rather than the personal-looking sample records shown in the report.
+## Testing
+
+The project report documents manual functional, validation, integration, access-control, and path testing on one Windows 11 computer.
+
+The manual testing notes describe checks for login, role permissions, book/member validation, issue/return operations, stock updates, fine calculations, and reports.
+
+See [Manual Testing Documentation](docs/MANUAL_TESTING.md).
+
+These are documented manual tests. They do not establish production-level reliability.
+
+## Academic Context
+
+Developed as a Bachelor of Computer Applications (BCA) academic project at **Dr. B.C. Roy Academy of Professional Courses, Durgapur**.
+
+The repository contains the application source code and supporting technical documentation. The full academic report is not included because it contains student-identifying information and is not required to run the application.
 
 ## Author
 
 **Avinash Kumar**
 
+## License
 
+No license file is currently included. Contact the author before reusing or distributing this project.
 ## License
 
 No license file is included yet. Add a license only after deciding whether and how you want others to reuse this code.
